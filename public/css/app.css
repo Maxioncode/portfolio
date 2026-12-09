@@ -1,0 +1,71 @@
+/* Custom subtle architectural grid background */
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(161, 161, 170, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(161, 161, 170, 0.08) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(63, 63, 70, 0.2) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(63, 63, 70, 0.2) 1px, transparent 1px);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a1a1aa;
+            border-radius: 3px;
+        }
+        .dark ::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+        }
+
+        /* Modal backdrop transition */
+        .modal-backdrop {
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+
+        #hero-cursor {
+            animation: cursorBlink 0.8s steps(1, end) infinite;
+        }
+
+        .js-reveal {
+            opacity: 0;
+            transform: translateY(18px);
+            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .js-reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        #projects-grid article:nth-child(2),
+        #projects-grid article:nth-child(5) {
+            transition-delay: 80ms;
+        }
+
+        @keyframes cursorBlink {
+            0%, 45% { opacity: 1; }
+            46%, 100% { opacity: 0; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .js-reveal {
+                opacity: 1;
+                transform: none;
+                transition: none;
+            }
+
+            #hero-cursor {
+                animation: none;
+            }
+        }
+

@@ -1,0 +1,997 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nasser Maxion — BSIT Student | Full-Stack Web Developer & UI/UX Designer</title>
+
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <script src="js/theme-init.js"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script src="js/tailwind-config.js"></script>
+    <link rel="stylesheet" href="css/app.css">
+</head>
+
+<body
+    class="bg-zinc-50 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100 antialiased selection:bg-zinc-900 selection:text-zinc-50 dark:selection:bg-zinc-100 dark:selection:text-zinc-950 transition-colors duration-300">
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- 1. Sticky Minimalist Top Navigation Bar -->
+    <header
+        class="sticky top-0 z-40 w-full border-b border-zinc-200/80 dark:border-zinc-800/80 bg-zinc-50/85 dark:bg-zinc-950/85 backdrop-blur-md transition-colors duration-300">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand / Monogram & Status Badge -->
+            <div class="flex items-center gap-4">
+                <a href="#"
+                    class="font-mono text-sm font-semibold tracking-tight flex items-center gap-2 text-zinc-900 dark:text-zinc-100 hover:opacity-80 transition-opacity">
+                    <span
+                        class="w-6 h-6 rounded bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-950 flex items-center justify-center text-xs font-bold">NM</span>
+                    <span>NASSER MAXION</span>
+                </a>
+
+                <!-- Subtle Status Badge -->
+                <div
+                    class="hidden sm:inline-flex items-center gap-2 px-2.5 py-1 rounded-full border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 text-xs font-mono text-zinc-600 dark:text-zinc-400">
+                    <span class="relative flex h-2 w-2">
+                        <span
+                            class="animate-ping absolute inline-flex h-full w-full rounded-full bg-zinc-500 dark:bg-zinc-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-zinc-800 dark:bg-zinc-200"></span>
+                    </span>
+                    <span>Open to Professional Opportunities</span>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation Links & Theme Toggle -->
+            <div class="flex items-center gap-1 sm:gap-6">
+                <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-600 dark:text-zinc-400">
+                    <a href="#projects"
+                        class="hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors">Projects</a>
+                    <a href="#stack" class="hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors">Skills</a>
+                    <a href="#experience"
+                        class="hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors">Education &amp;
+                        Credentials</a>
+                    <a href="#contact" class="hover:text-zinc-950 dark:hover:text-zinc-50 transition-colors">Contact</a>
+                </nav>
+
+                <div class="h-4 w-px bg-zinc-200 dark:bg-zinc-800 hidden md:block"></div>
+
+                <!-- Theme Toggle Button -->
+                <button id="theme-toggle" aria-label="Toggle Dark Mode"
+                    class="p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                    <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+                    <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+                </button>
+
+                <!-- Mobile Menu Toggle -->
+                <button id="mobile-menu-btn" aria-label="Open Navigation Menu"
+                    class="md:hidden p-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                    <i data-lucide="menu" class="w-4 h-4"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu"
+            class="hidden md:hidden border-t border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 px-4 py-4 space-y-2">
+            <div
+                class="flex items-center gap-2 px-3 py-1.5 mb-2 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-600 dark:text-zinc-400 w-fit">
+                <span class="h-2 w-2 rounded-full bg-zinc-800 dark:bg-zinc-200"></span>
+                <span>Open to Professional Opportunities</span>
+            </div>
+            <a href="#projects"
+                class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Projects</a>
+            <a href="#stack"
+                class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Skills</a>
+            <a href="#experience"
+                class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Education
+                &amp; Credentials</a>
+            <a href="#contact"
+                class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Contact</a>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section: Asymmetrical Split Layout -->
+        <section class="relative border-b border-zinc-200 dark:border-zinc-800 bg-grid-pattern overflow-hidden">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+
+                    <!-- Left Column (7 cols): Core Narrative & Actions -->
+                    <div class="lg:col-span-7 space-y-8 animate-slide-up">
+                        <!-- Role Tags -->
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span
+                                class="px-3 py-1 rounded-md border border-zinc-300 dark:border-zinc-700 bg-white/80 dark:bg-zinc-900/80 text-xs font-mono font-medium text-zinc-800 dark:text-zinc-200">4th-Year
+                                BSIT Student</span>
+                            <span
+                                class="px-3 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/40 text-xs font-mono text-zinc-600 dark:text-zinc-400">Full-Stack
+                                Web Developer</span>
+                            <span
+                                class="px-3 py-1 rounded-md border border-zinc-200 dark:border-zinc-800 bg-zinc-100/80 dark:bg-zinc-900/40 text-xs font-mono text-zinc-600 dark:text-zinc-400">UI/UX
+                                Designer</span>
+                        </div>
+
+                        <!-- Bold, Concise Headline -->
+                        <div class="space-y-4">
+                            <div class="font-mono text-xs uppercase tracking-widest text-zinc-500 dark:text-zinc-400">
+                                Nasser Maxion &mdash; San Fernando, Pampanga, PHI
+                            </div>
+                            <h1
+                                class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-[1.1]">
+                                <span id="hero-typewriter" aria-live="polite"></span><span id="hero-cursor"
+                                    class="ml-1 inline-block h-[0.82em] w-0.75 translate-y-[0.08em] bg-zinc-950 dark:bg-zinc-50"
+                                    aria-hidden="true"></span>
+                            </h1>
+                            <p
+                                class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed font-normal">
+                                I’m a 4th-year Information Technology student and full-stack web developer focused on
+                                building reliable web applications and thoughtful digital experiences. I work with PHP,
+                                Laravel, JavaScript, and MySQL, applying user-centered design to turn practical needs
+                                into structured, user-friendly products.
+                            </p>
+                        </div>
+
+                        <!-- Primary & Secondary CTAs -->
+                        <div class="flex flex-wrap items-center gap-3 pt-2">
+                            <a href="#projects"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-950 text-sm font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-all shadow-sm">
+                                <span>View Selected Work</span>
+                                <i data-lucide="arrow-down-right" class="w-4 h-4"></i>
+                            </a>
+
+                            <button onclick="copyText('nassermaxion21@gmail.com', 'Email')"
+                                class="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-lg border border-zinc-300 dark:border-zinc-700 bg-white dark:bg-zinc-900 text-zinc-800 dark:text-zinc-200 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-all">
+                                <i data-lucide="copy" class="w-4 h-4 text-zinc-500"></i>
+                                <span>Copy Email</span>
+                            </button>
+
+                            <button onclick="openCvModal()"
+                                class="inline-flex items-center justify-center gap-2 px-4 py-3 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100/60 dark:bg-zinc-900/50 text-zinc-700 dark:text-zinc-300 hover:text-zinc-950 dark:hover:text-zinc-100 hover:border-zinc-400 dark:hover:border-zinc-600 text-sm font-mono transition-colors">
+                                <i data-lucide="file-text" class="w-4 h-4"></i>
+                                <span>View CV</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right Column (5 cols): Architectural System Spec Card -->
+                    <div class="lg:col-span-5 animate-fade-in">
+                        <div
+                            class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 shadow-sm overflow-hidden">
+                            <!-- Card Window Header -->
+                            <div
+                                class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 flex items-center justify-between">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                                    <span class="w-2.5 h-2.5 rounded-full bg-zinc-300 dark:bg-zinc-700"></span>
+                                </div>
+                                <span
+                                    class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">system.manifest.json</span>
+                            </div>
+
+                            <!-- Structured Spec Content -->
+                            <div class="p-6 space-y-5 font-mono text-xs">
+                                <div class="space-y-1.5">
+                                    <div class="text-zinc-400 dark:text-zinc-500">// CAREER OBJECTIVE</div>
+                                    <p class="text-zinc-700 dark:text-zinc-300 leading-relaxed">
+                                        Full-stack web developer and UI/UX designer focused on building practical web
+                                        applications and clear, user-centered digital experiences.
+                                    </p>
+                                </div>
+
+                                <div
+                                    class="grid grid-cols-2 gap-3 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
+                                    <div
+                                        class="p-3 rounded-lg bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200/70 dark:border-zinc-800">
+                                        <div class="text-zinc-400 text-[10px]">DEGREE</div>
+                                        <div class="text-xs font-semibold text-zinc-900 dark:text-zinc-100 mt-0.5">BS
+                                            Information Technology — 4th Year</div>
+                                    </div>
+                                    <div
+                                        class="p-3 rounded-lg bg-zinc-50 dark:bg-zinc-950/60 border border-zinc-200/70 dark:border-zinc-800">
+                                        <div class="text-zinc-400 text-[10px]">STATUS</div>
+                                        <div class="text-xs font-semibold text-zinc-900 dark:text-zinc-100 mt-0.5">
+                                            Software Development &amp; UI/UX Design</div>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-2.5 pt-2 border-t border-zinc-100 dark:border-zinc-800/80">
+                                    <div class="flex justify-between gap-4 text-zinc-500 dark:text-zinc-400">
+                                        <span class="shrink-0">Name</span>
+                                        <span class="text-zinc-900 dark:text-zinc-200 text-right">Nasser Maxion</span>
+                                    </div>
+                                    <div class="flex justify-between gap-4 text-zinc-500 dark:text-zinc-400">
+                                        <span class="shrink-0">Location</span>
+                                        <span class="text-zinc-900 dark:text-zinc-200 text-right">San Fernando,
+                                            Pampanga, PH</span>
+                                    </div>
+                                    <div class="flex justify-between gap-4 text-zinc-500 dark:text-zinc-400">
+                                        <span class="shrink-0">Core Stack</span>
+                                        <span class="text-zinc-900 dark:text-zinc-200 text-right">Laravel, PHP, JS,
+                                            MySQL</span>
+                                    </div>
+                                    <div class="flex justify-between gap-4 text-zinc-500 dark:text-zinc-400">
+                                        <span class="shrink-0">Languages</span>
+                                        <span class="text-zinc-900 dark:text-zinc-200 text-right">Filipino (Tagalog),
+                                            English</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Interactive Selected Projects Section -->
+        <section id="projects" class="py-20 sm:py-28 border-b border-zinc-200 dark:border-zinc-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <!-- Section Header & Category Filter Tabs -->
+                <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                    <div class="space-y-2">
+                        <span class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">01 /
+                            Selected Works</span>
+                        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                            Capstone &amp; Academic Systems
+                        </h2>
+                    </div>
+
+                    <!-- Filter Tabs -->
+                    <div id="project-filters"
+                        class="flex flex-wrap gap-1.5 p-1 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900/70 w-fit">
+                        <button data-filter="all"
+                            class="filter-btn active px-3.5 py-1.5 rounded-md text-xs font-medium transition-all bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-xs">
+                            All
+                        </button>
+                        <button data-filter="capstone"
+                            class="filter-btn px-3.5 py-1.5 rounded-md text-xs font-medium transition-all text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100">
+                            Capstone &amp; Enterprise
+                        </button>
+                        <button data-filter="ui"
+                            class="filter-btn px-3.5 py-1.5 rounded-md text-xs font-medium transition-all text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100">
+                            UI/UX Design
+                        </button>
+                        <button data-filter="academic"
+                            class="filter-btn px-3.5 py-1.5 rounded-md text-xs font-medium transition-all text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-zinc-100">
+                            Academic Builds
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Projects Grid -->
+                <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Project cards are dynamically injected via JavaScript for clean state management -->
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Tech Stack & Capabilities Grid -->
+        <section id="stack"
+            class="py-20 sm:py-28 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-100/40 dark:bg-zinc-900/20">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="max-w-2xl space-y-2 mb-12">
+                    <span class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">02 /
+                        Technical Skills</span>
+                    <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                        Technical Stack &amp; Tooling
+                    </h2>
+                    <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+                        Core programming languages, web frameworks, relational databases, and development environments
+                        utilized across academic and capstone software builds.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <!-- Domain 1: Programming & Scripting -->
+                    <div
+                        class="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-9 h-9 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center text-zinc-800 dark:text-zinc-200">
+                                    <i data-lucide="code-2" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="font-semibold text-base text-zinc-900 dark:text-zinc-100">Programming &amp;
+                                    Scripting</h3>
+                            </div>
+                            <span class="font-mono text-xs text-zinc-400">01</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-5 leading-relaxed">
+                            Server-side business logic, interactive client-side scripting, semantic markup, and
+                            responsive stylesheet architecture.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">PHP</span>
+
+                            <span
+                                class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">HTML5</span>
+                            <span
+                                class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">CSS3</span>
+                        </div>
+                    </div>
+
+                    <!-- Domain 2: Frameworks & Libraries -->
+                    <div
+                        class="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-9 h-9 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center text-zinc-800 dark:text-zinc-200">
+                                    <i data-lucide="layers" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="font-semibold text-base text-zinc-900 dark:text-zinc-100">Frameworks &amp; UI
+                                    Libraries</h3>
+                            </div>
+                            <span class="font-mono text-xs text-zinc-400">02</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-5 leading-relaxed">
+                            MVC web application architecture, Blade templating, authentication workflows, and clean
+                            responsive component layouts.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">Laravel</span>
+                            <span
+                                class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">Bootstrap</span>
+
+                        </div>
+                    </div>
+
+                    <!-- Domain 3: Database Management -->
+                    <div
+                        class="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-9 h-9 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center text-zinc-800 dark:text-zinc-200">
+                                    <i data-lucide="database" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="font-semibold text-base text-zinc-900 dark:text-zinc-100">Database Management
+                                </h3>
+                            </div>
+                            <span class="font-mono text-xs text-zinc-400">03</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-5 leading-relaxed">
+                            Relational schema normalization, entity-relationship modeling, Eloquent ORM migrations, and
+                            transactional SQL querying.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">MySQL</span>
+                            <span
+                                class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">PHP</span>
+
+                        </div>
+                    </div>
+
+                    <!-- Domain 4: Development Tools & Environments -->
+                    <div
+                        class="p-6 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="flex items-center gap-3">
+                                <div
+                                    class="w-9 h-9 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center text-zinc-800 dark:text-zinc-200">
+                                    <i data-lucide="terminal" class="w-4 h-4"></i>
+                                </div>
+                                <h3 class="font-semibold text-base text-zinc-900 dark:text-zinc-100">Development Tools
+                                    &amp; Environments</h3>
+                            </div>
+                            <span class="font-mono text-xs text-zinc-400">04</span>
+                        </div>
+                        <p class="text-xs text-zinc-500 dark:text-zinc-400 mb-5 leading-relaxed">
+                            Source code versioning, repository collaboration, IDE workflows, mobile environment setup,
+                            and operating system administration.
+                        </p>
+                        <div class="flex flex-wrap gap-2">
+                            <span
+                                class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">Visual
+                                Studio Code</span>
+                            <span
+                                class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">Android
+                                Studio</span>
+                            <span
+                                class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">Git</span>
+                            <span
+                                class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">GitHub</span>
+                            <span
+                                class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 font-mono text-xs text-zinc-700 dark:text-zinc-300 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors">Windows</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. Education, Certifications & Seminars Timeline -->
+        <section id="experience" class="py-20 sm:py-28 border-b border-zinc-200 dark:border-zinc-800">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                    <!-- Left Sticky Summary -->
+                    <div class="lg:col-span-4 space-y-4">
+                        <span class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">03 /
+                            Academic &amp; Training Log</span>
+                        <h2 class="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                            Education, Certifications &amp; Seminars
+                        </h2>
+                        <p class="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                            Formal academic progression in San Fernando, Pampanga alongside verified IBM SkillsBuild
+                            certifications and industry readiness seminars.
+                        </p>
+
+                        <!-- Languages Card -->
+                        <div
+                            class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/50 space-y-2 pt-4">
+                            <div class="font-mono text-[11px] uppercase tracking-wider text-zinc-400">Spoken &amp;
+                                Written Languages</div>
+                            <div class="flex flex-wrap gap-2">
+                                <span
+                                    class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 font-mono text-xs text-zinc-800 dark:text-zinc-200">Filipino
+                                    (Tagalog)</span>
+                                <span
+                                    class="px-2.5 py-1 rounded border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-950 font-mono text-xs text-zinc-800 dark:text-zinc-200">English</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Vertical Timeline -->
+                    <div class="lg:col-span-8 space-y-12">
+
+                        <!-- Subsection A: Educational Background -->
+                        <div>
+                            <div
+                                class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-6 flex items-center gap-2">
+                                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                                <span>Educational Background</span>
+                            </div>
+
+                            <div class="relative border-l border-zinc-200 dark:border-zinc-800 ml-3 space-y-8">
+                                <!-- Tertiary -->
+                                <div class="relative pl-8">
+                                    <span
+                                        class="absolute -left-1.25 top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-900 dark:bg-zinc-100 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                                        <h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">City College
+                                            of San Fernando, Pampanga</h3>
+                                        <span
+                                            class="font-mono text-xs px-2.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 w-fit">2023
+                                            – Present</span>
+                                    </div>
+                                    <div class="text-sm font-medium text-zinc-700 dark:text-zinc-300">Bachelor of
+                                        Science in Information Technology</div>
+                                    <p class="text-xs text-zinc-500 dark:text-zinc-400 mt-1">4th-Year Student • Focus on
+                                        Full-Stack Web Engineering, Database Management &amp; Capstone Systems
+                                        Development</p>
+                                </div>
+
+                                <!-- Senior High -->
+                                <div class="relative pl-8">
+                                    <span
+                                        class="absolute -left-1.25 top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                                        <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">Emidgio A.
+                                            Bondoc Senior High School</h3>
+                                        <span
+                                            class="font-mono text-xs px-2.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 w-fit">2021
+                                            – 2023</span>
+                                    </div>
+                                    <div class="text-sm text-zinc-600 dark:text-zinc-400">Formerly San Matias National
+                                        High School – Senior High School</div>
+                                </div>
+
+                                <!-- Junior High -->
+                                <div class="relative pl-8">
+                                    <span
+                                        class="absolute -left-1.25 top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
+                                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
+                                        <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">San Nicolas
+                                            Integrated School</h3>
+                                        <span
+                                            class="font-mono text-xs px-2.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 text-zinc-600 dark:text-zinc-400 w-fit">2017
+                                            – 2021</span>
+                                    </div>
+                                    <div class="text-sm text-zinc-600 dark:text-zinc-400">Junior High School •
+                                        Ilang-Ilang St., San Nicolas, City of San Fernando, Pampanga</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subsection B: Certifications & Online Training -->
+                        <div class="pt-4 border-t border-zinc-200/80 dark:border-zinc-800/80">
+                            <div
+                                class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-5 flex items-center gap-2">
+                                <i data-lucide="award" class="w-4 h-4"></i>
+                                <span>Certifications &amp; Online Training</span>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div
+                                    class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 flex items-start gap-3.5">
+                                    <div
+                                        class="w-8 h-8 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center shrink-0 text-zinc-800 dark:text-zinc-200">
+                                        <i data-lucide="shield-check" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-mono text-[11px] text-zinc-400">IBM SkillsBuild</div>
+                                        <h4 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mt-0.5">
+                                            Cybersecurity Fundamentals</h4>
+                                    </div>
+                                </div>
+
+                                <div
+                                    class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/50 flex items-start gap-3.5">
+                                    <div
+                                        class="w-8 h-8 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-950 flex items-center justify-center shrink-0 text-zinc-800 dark:text-zinc-200">
+                                        <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-mono text-[11px] text-zinc-400">IBM SkillsBuild</div>
+                                        <h4 class="text-sm font-semibold text-zinc-900 dark:text-zinc-100 mt-0.5">Data
+                                            Fundamentals</h4>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Subsection C: Seminars and Trainings -->
+                        <div class="pt-4 border-t border-zinc-200/80 dark:border-zinc-800/80">
+                            <div
+                                class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-5 flex items-center gap-2">
+                                <i data-lucide="bookmark-check" class="w-4 h-4"></i>
+                                <span>Seminars &amp; Trainings Attended</span>
+                            </div>
+
+                            <div
+                                class="divide-y divide-zinc-200 dark:divide-zinc-800 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 overflow-hidden">
+                                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <span class="text-sm font-medium text-zinc-900 dark:text-zinc-100">Pre-Employment
+                                        Orientation Seminar (PEOS) for the Academe and Graduating Students</span>
+                                    <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400 shrink-0">September
+                                        24, 2026</span>
+                                </div>
+                                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <span class="text-sm font-medium text-zinc-900 dark:text-zinc-100">Exploring the
+                                        IoT: From Smart Devices to Smart Systems</span>
+                                    <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400 shrink-0">April 20,
+                                        2026</span>
+                                </div>
+                                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <span class="text-sm font-medium text-zinc-900 dark:text-zinc-100">Values Formation
+                                        Seminar: Focusing on Integrity and Discipline</span>
+                                    <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400 shrink-0">October
+                                        21, 2025</span>
+                                </div>
+                                <div class="p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                                    <span class="text-sm font-medium text-zinc-900 dark:text-zinc-100">Data Privacy
+                                        Awareness 2025</span>
+                                    <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400 shrink-0">June 26,
+                                        2025</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Interactive Contact Section -->
+        <section id="contact" class="py-20 sm:py-28">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+                    <!-- Left Column: Direct Contact & Socials -->
+                    <div class="lg:col-span-5 space-y-6">
+                        <div class="space-y-2">
+                            <span class="font-mono text-xs uppercase tracking-wider text-zinc-500 dark:text-zinc-400">04
+                                / Initiate Contact</span>
+                            <h2
+                                class="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                                Let’s discuss your next project.
+                            </h2>
+                            <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
+                                Based in San Fernando, Pampanga, Philippines. Contact me about web development, UI/UX
+                                design, project collaboration, or any other professional inquiry.
+                            </p>
+                        </div>
+
+                        <!-- One-Click Copyable Email & Phone Boxes -->
+                        <div class="space-y-3">
+                            <div
+                                class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 flex items-center justify-between gap-4">
+                                <div class="min-w-0">
+                                    <div class="text-[11px] font-mono uppercase text-zinc-400">Direct Email</div>
+                                    <div
+                                        class="font-mono text-sm font-medium text-zinc-900 dark:text-zinc-100 mt-0.5 truncate">
+                                        nassermaxion21@gmail.com</div>
+                                </div>
+                                <button onclick="copyText('nassermaxion21@gmail.com', 'Email')"
+                                    class="shrink-0 px-3.5 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-xs font-mono font-medium text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5 transition-colors">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+
+                            <div
+                                class="p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 flex items-center justify-between gap-4">
+                                <div>
+                                    <div class="text-[11px] font-mono uppercase text-zinc-400">Mobile / Contact Number
+                                    </div>
+                                    <div class="font-mono text-sm font-medium text-zinc-900 dark:text-zinc-100 mt-0.5">
+                                        09929954881</div>
+                                </div>
+                                <button onclick="copyText('09929954881', 'Phone number')"
+                                    class="shrink-0 px-3.5 py-2 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-zinc-50 dark:bg-zinc-800 hover:bg-zinc-100 dark:hover:bg-zinc-700 text-xs font-mono font-medium text-zinc-800 dark:text-zinc-200 flex items-center gap-1.5 transition-colors">
+                                    <i data-lucide="copy" class="w-3.5 h-3.5"></i>
+                                    <span>Copy</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Social / GitHub Links -->
+                        <div class="space-y-3 pt-2">
+                            <div class="text-xs font-mono uppercase tracking-wider text-zinc-400">Repository &amp; CV
+                            </div>
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                <a href="https://github.com/Maxioncode" target="_blank" rel="noopener noreferrer"
+                                    class="flex items-center justify-between p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors group">
+                                    <span
+                                        class="flex items-center gap-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                                        <i data-lucide="code-2" class="w-4 h-4 text-zinc-500"></i>
+                                        github.com/Maxioncode
+                                    </span>
+                                    <i data-lucide="arrow-up-right"
+                                        class="w-4 h-4 text-zinc-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                                </a>
+                                <button onclick="openCvModal()"
+                                    class="flex items-center justify-between p-3.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/40 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors group text-left">
+                                    <span
+                                        class="flex items-center gap-2.5 text-sm font-medium text-zinc-800 dark:text-zinc-200">
+                                        <i data-lucide="file-text" class="w-4 h-4 text-zinc-500"></i>
+                                        View CV
+                                    </span>
+                                    <i data-lucide="arrow-up-right"
+                                        class="w-4 h-4 text-zinc-400 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column: Professional Inquiry Form -->
+                    <div class="lg:col-span-7">
+                        <div
+                            class="p-6 sm:p-8 rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/60 shadow-xs">
+                            <!-- Form State -->
+                            <form id="contact-form" novalidate action="/contact" method="post" class="space-y-5">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                                    <div class="space-y-1.5">
+                                        <label for="name"
+                                            class="block text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400">Your
+                                            Name *</label>
+                                        <input type="text" id="name" name="name" required placeholder="Jane Dela Cruz"
+                                            class="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-200 transition-colors">
+                                        <p id="error-name"
+                                            class="hidden text-xs font-mono text-zinc-600 dark:text-zinc-400">Please
+                                            enter your name.</p>
+                                    </div>
+
+                                    <div class="space-y-1.5">
+                                        <label for="email"
+                                            class="block text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400">Email
+                                            Address *</label>
+                                        <input type="email" id="email" name="email" required
+                                            placeholder="hr@company.com"
+                                            class="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-200 transition-colors">
+                                        <p id="error-email"
+                                            class="hidden text-xs font-mono text-zinc-600 dark:text-zinc-400">Please
+                                            enter a valid email address.</p>
+                                    </div>
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <label for="scope"
+                                        class="block text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400">Inquiry
+                                        Category</label>
+                                    <select id="scope" name="scope"
+                                        class="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-sm text-zinc-900 dark:text-zinc-100 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-200 transition-colors">
+                                        <option value="Project Collaboration">Project Collaboration</option>
+                                        <option value="Full-Stack Web Development">Full-Stack Web Development</option>
+                                        <option value="UI/UX Design Collaboration">UI/UX Design Collaboration</option>
+                                        <option value="General Inquiry">General Inquiry</option>
+                                    </select>
+                                </div>
+
+                                <div class="space-y-1.5">
+                                    <label for="message"
+                                        class="block text-xs font-mono uppercase tracking-wider text-zinc-600 dark:text-zinc-400">Message
+                                        *</label>
+                                    <textarea id="message" name="message" rows="4" required
+                                        placeholder="Tell me about your project or inquiry..."
+                                        class="w-full px-3.5 py-2.5 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950 text-sm text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:border-zinc-900 dark:focus:border-zinc-200 transition-colors resize-none"></textarea>
+                                    <p id="error-message"
+                                        class="hidden text-xs font-mono text-zinc-600 dark:text-zinc-400">Please provide
+                                        a brief message (min. 10 characters).</p>
+                                </div>
+
+                                <button type="submit"
+                                    class="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-6 py-3 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-950 text-sm font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors">
+                                    <span>Send Message</span>
+                                    <i data-lucide="send" class="w-4 h-4"></i>
+                                </button>
+                            </form>
+
+                            <!-- Instant Confirmation State (Hidden by default) -->
+                            <div id="form-confirmation" class="hidden py-8 text-center space-y-4">
+                                <div
+                                    class="w-12 h-12 rounded-full border border-zinc-300 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center mx-auto text-zinc-900 dark:text-zinc-100">
+                                    <i data-lucide="check" class="w-5 h-5"></i>
+                                </div>
+                                <div class="space-y-1">
+                                    <h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">Gmail Compose
+                                        Ready
+                                    </h3>
+                                    <p class="text-sm text-zinc-600 dark:text-zinc-400 max-w-md mx-auto">
+                                        Thank you, <span id="confirmed-name"
+                                            class="font-medium text-zinc-900 dark:text-zinc-200"></span>. Gmail compose
+                                        has opened addressed to Nasser Maxion. Review the inquiry and send it to <span
+                                            class="font-mono text-xs">nassermaxion21@gmail.com</span> or <span
+                                            class="font-mono text-xs">09929954881</span>.
+                                    </p>
+                                </div>
+                                <div class="pt-2">
+                                    <button id="reset-form-btn"
+                                        class="px-4 py-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-xs font-mono text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                                        Send Another Message
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Minimalist Footer -->
+    <footer class="border-t border-zinc-200 dark:border-zinc-800 py-8 bg-zinc-50 dark:bg-zinc-950">
+        <div
+            class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-zinc-500 dark:text-zinc-400">
+            <div>&copy; <span id="year"></span> Nasser Maxion &bull; San Fernando, Pampanga, Philippines</div>
+            <div class="flex items-center gap-6">
+                <a href="https://github.com/Maxioncode" target="_blank" rel="noopener noreferrer"
+                    class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">GitHub</a>
+                <a href="#" class="hover:text-zinc-900 dark:hover:text-zinc-100 transition-colors">Top &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Case Study Modal -->
+    <div id="case-study-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-zinc-950/60 modal-backdrop">
+        <div
+            class="relative w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl animate-slide-up">
+            <!-- Sticky Modal Top Bar -->
+            <div
+                class="sticky top-0 z-10 px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span id="modal-category"
+                        class="px-2.5 py-0.5 rounded border border-zinc-200 dark:border-zinc-700 bg-zinc-100 dark:bg-zinc-800 font-mono text-[11px] text-zinc-700 dark:text-zinc-300"></span>
+                    <span id="modal-year" class="font-mono text-xs text-zinc-400"></span>
+                </div>
+                <button id="close-modal-btn" aria-label="Close Case Study"
+                    class="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 sm:p-8 space-y-6">
+                <div>
+                    <h3 id="modal-title" class="text-2xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
+                    </h3>
+                    <p id="modal-subtitle" class="text-sm text-zinc-600 dark:text-zinc-400 mt-1"></p>
+                </div>
+
+                <!-- Architectural Wireframe Banner inside Modal -->
+                <div id="modal-diagram"
+                    class="p-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-950/80 font-mono text-xs">
+                </div>
+
+                <!-- Problem & Solution Breakdown -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                    <div class="space-y-1.5">
+                        <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400">System Context</h4>
+                        <p id="modal-problem" class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed"></p>
+                    </div>
+                    <div class="space-y-1.5">
+                        <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400">Technical Implementation
+                        </h4>
+                        <p id="modal-solution" class="text-sm text-zinc-700 dark:text-zinc-300 leading-relaxed"></p>
+                    </div>
+                </div>
+
+                <!-- Key Features & Highlights -->
+                <div class="space-y-2.5 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400">Core Modules &amp; Engineering
+                        Highlights</h4>
+                    <ul id="modal-features" class="space-y-2 text-sm text-zinc-700 dark:text-zinc-300"></ul>
+                </div>
+
+                <!-- Tech Stack Pills -->
+                <div class="space-y-2 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400">Technologies Used</h4>
+                    <div id="modal-stack" class="flex flex-wrap gap-2"></div>
+                </div>
+
+                <!-- Action Links -->
+                <div class="flex flex-wrap items-center gap-3 pt-4 border-t border-zinc-200 dark:border-zinc-800">
+                    <a id="modal-repo-link" href="https://github.com/Maxioncode" target="_blank"
+                        rel="noopener noreferrer"
+                        class="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-950 text-xs font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors">
+                        <i data-lucide="code-2" class="w-3.5 h-3.5"></i>
+                        <span>View on GitHub (Maxioncode)</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Interactive CV Modal -->
+    <div id="cv-modal" role="dialog" aria-modal="true" aria-labelledby="cv-modal-title"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-zinc-950/60 modal-backdrop">
+        <div
+            class="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-2xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 shadow-2xl animate-slide-up">
+            <!-- Sticky Top Bar -->
+            <div
+                class="sticky top-0 z-10 px-6 py-4 border-b border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900/90 backdrop-blur-md flex items-center justify-between gap-4">
+                <div class="font-mono text-xs text-zinc-500 dark:text-zinc-400">CURRICULUM VITAE &bull; NASSER MAXION
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="downloadCv()"
+                        class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 dark:bg-zinc-100 text-zinc-50 dark:text-zinc-950 text-xs font-mono font-medium hover:bg-zinc-800 dark:hover:bg-zinc-200 transition-colors">
+                        <i data-lucide="download" class="w-3.5 h-3.5"></i>
+                        <span>Download CV PDF</span>
+                    </button>
+                    <button onclick="window.print()"
+                        class="hidden sm:inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-zinc-200 dark:border-zinc-700 bg-white dark:bg-zinc-800 text-zinc-700 dark:text-zinc-200 text-xs font-mono font-medium hover:bg-zinc-100 dark:hover:bg-zinc-700 transition-colors">
+                        <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+                        <span>Print</span>
+                    </button>
+                    <button id="close-cv-btn" aria-label="Close CV"
+                        class="p-1.5 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100 hover:bg-zinc-100 dark:hover:bg-zinc-800 transition-colors">
+                        <i data-lucide="x" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Curriculum Vitae -->
+            <div class="p-6 sm:p-10 space-y-6 text-sm text-zinc-700 dark:text-zinc-300">
+                <div class="border-b border-zinc-200 dark:border-zinc-800 pb-5">
+                    <h3 id="cv-modal-title" class="text-2xl font-bold tracking-tight text-zinc-950 dark:text-zinc-50">
+                        NASSER MAXION</h3>
+                    <p class="font-medium text-zinc-700 dark:text-zinc-300 mt-0.5">Bachelor of Science in Information
+                        Technology Student</p>
+                    <p class="font-mono text-xs text-zinc-500 dark:text-zinc-400 mt-2">
+                        San Fernando, Pampanga, Philippines &bull; 09929954881 &bull; nassermaxion21@gmail.com &bull;
+                        github.com/Maxioncode
+                    </p>
+                </div>
+
+                <div>
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Career Objective</h4>
+                    <p class="leading-relaxed">
+                        A 4th-year Bachelor of Science in Information Technology student seeking an On-the-Job Training
+                        (OJT) placement to apply and expand skills in full-stack web development and UI/UX design.
+                        Brings academic project experience with PHP, Laravel, JavaScript, and MySQL, and a strong
+                        commitment to learning, collaboration, and building reliable, user-centered software.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                    <div>
+                        <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">Educational Background
+                        </h4>
+                        <ul class="space-y-3 text-xs">
+                            <li>
+                                <div class="font-semibold text-zinc-900 dark:text-zinc-100">City College of San
+                                    Fernando, Pampanga</div>
+                                <div>Bachelor of Science in Information Technology (2023 – Present)</div>
+                            </li>
+                            <li>
+                                <div class="font-semibold text-zinc-900 dark:text-zinc-100">Emidgio A. Bondoc Senior
+                                    High School</div>
+                                <div>Formerly San Matias National High School – Senior High School (2021 – 2023)</div>
+                            </li>
+                            <li>
+                                <div class="font-semibold text-zinc-900 dark:text-zinc-100">San Nicolas Integrated
+                                    School</div>
+                                <div>Junior High School, Ilang-Ilang St., San Nicolas, City of San Fernando, Pampanga
+                                    (2017 – 2021)</div>
+                            </li>
+                        </ul>
+                    </div>
+
+                    <div>
+                        <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-3">Technical Skills</h4>
+                        <ul class="space-y-2 text-xs">
+                            <li><span class="font-semibold text-zinc-900 dark:text-zinc-100">Programming:</span> PHP,
+                                JavaScript</li>
+                            <li><span class="font-semibold text-zinc-900 dark:text-zinc-100">Web Development:</span>
+                                HTML, CSS, Laravel, Bootstrap</li>
+                            <li><span class="font-semibold text-zinc-900 dark:text-zinc-100">Database Management:</span>
+                                MySQL</li>
+                            <li><span class="font-semibold text-zinc-900 dark:text-zinc-100">Development Tools:</span>
+                                Visual Studio Code, Android Studio, Git, GitHub</li>
+                            <li><span class="font-semibold text-zinc-900 dark:text-zinc-100">Operating Systems:</span>
+                                Windows</li>
+                            <li><span class="font-semibold text-zinc-900 dark:text-zinc-100">Languages:</span> Filipino
+                                (Tagalog), English</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                    <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Academic Capstone Project
+                    </h4>
+                    <div class="font-semibold text-zinc-900 dark:text-zinc-100">CommerSpace – Commercial Space, Tenant,
+                        and Event Management System (Ongoing)</div>
+                    <ul class="list-disc list-inside text-xs space-y-1 mt-1.5 text-zinc-600 dark:text-zinc-400">
+                        <li>Developing a web-based management system for commercial spaces, tenants, and event
+                            applications.</li>
+                        <li>Utilizing Laravel and MySQL for system development and database management.</li>
+                        <li>Organizing project files, implementing system modules, and managing source code through Git
+                            and GitHub.</li>
+                    </ul>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 pt-2 border-t border-zinc-100 dark:border-zinc-800">
+                    <div>
+                        <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Certifications (IBM
+                            SkillsBuild)</h4>
+                        <ul class="list-disc list-inside text-xs space-y-1">
+                            <li>Cybersecurity Fundamentals</li>
+                            <li>Data Fundamentals</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="font-mono text-xs uppercase tracking-wider text-zinc-400 mb-2">Seminars &amp;
+                            Trainings</h4>
+                        <ul class="list-disc list-inside text-xs space-y-1">
+                            <li>Pre-Employment Orientation Seminar (PEOS) (Sept 24, 2026)</li>
+                            <li>Exploring the IoT: From Smart Devices to Smart Systems (Apr 20, 2026)</li>
+                            <li>Values Formation Seminar: Integrity &amp; Discipline (Oct 21, 2025)</li>
+                            <li>Data Privacy Awareness 2025 (June 26, 2025)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script src="js/projects.js"></script>
+    <script src="js/uiux-projects.js"></script>
+    <script src="js/project-grid.js"></script>
+    <script src="js/modals.js"></script>
+    <script src="js/utilities.js"></script>
+    <script src="js/theme-navigation.js"></script>
+    <script src="js/contact.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/init.js"></script>
+</body>
+
+</html>
