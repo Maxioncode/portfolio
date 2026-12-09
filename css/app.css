@@ -32,40 +32,333 @@
             -webkit-backdrop-filter: blur(6px);
         }
 
-        #hero-cursor {
-            animation: cursorBlink 0.8s steps(1, end) infinite;
+        .matrix-card {
+            --matrix-border: #e4e4e7;
+            --matrix-line: rgba(34, 197, 94, 0.16);
+            --matrix-column: rgba(34, 197, 94, 0.11);
+            --matrix-scan: rgba(34, 197, 94, 0.24);
+            position: relative;
+            isolation: isolate;
+            outline: 1px solid transparent;
+            outline-offset: 0;
+            animation: matrixFrameGlitch 3.8s linear infinite;
         }
 
-        .js-reveal {
+        .dark .matrix-card {
+            --matrix-border: #27272a;
+            --matrix-line: rgba(74, 222, 128, 0.2);
+            --matrix-column: rgba(74, 222, 128, 0.14);
+            --matrix-scan: rgba(74, 222, 128, 0.28);
+        }
+
+        .matrix-card::before,
+        .matrix-card::after {
+            position: absolute;
+            pointer-events: none;
+            content: "";
+        }
+
+        .matrix-card::before {
+            z-index: 0;
+            inset: 0;
+            background-image:
+                repeating-linear-gradient(180deg, transparent 0 7px, var(--matrix-line) 7px 9px, transparent 9px 22px),
+                repeating-linear-gradient(180deg, transparent 0 15px, var(--matrix-line) 15px 16px, transparent 16px 31px),
+                repeating-linear-gradient(90deg, transparent 0 27px, var(--matrix-column) 27px 28px);
+            background-size: 13px 40px, 19px 52px, 56px 100%;
+            animation: matrixRain 3.2s linear infinite, matrixGlitch 3.8s linear infinite;
+        }
+
+        .matrix-card::after {
+            z-index: 2;
+            top: 0;
+            right: 0;
+            left: 0;
+            height: 18%;
+            background: linear-gradient(180deg, transparent, var(--matrix-scan), transparent);
             opacity: 0;
-            transform: translateY(18px);
-            transition: opacity 0.65s ease, transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(-110%);
+            animation: matrixScan 5s ease-in-out infinite;
         }
 
-        .js-reveal.is-visible {
-            opacity: 1;
-            transform: translateY(0);
+        .matrix-card > * {
+            position: relative;
+            z-index: 1;
         }
 
-        #projects-grid article:nth-child(2),
-        #projects-grid article:nth-child(5) {
-            transition-delay: 80ms;
+        @keyframes matrixRain {
+            to { background-position: 0 40px, 0 52px, 0 0; }
         }
 
-        @keyframes cursorBlink {
+        @keyframes matrixGlitch {
+            0%, 90%, 94%, 100% {
+                clip-path: inset(0);
+                opacity: 0.22;
+                transform: translateX(0);
+                animation-timing-function: steps(1, end);
+            }
+            91% {
+                clip-path: inset(27% 0 60%);
+                opacity: 0.55;
+                transform: translateX(3px);
+                animation-timing-function: steps(1, end);
+            }
+            92% {
+                clip-path: inset(70% 0 20%);
+                opacity: 0.12;
+                transform: translateX(-3px);
+                animation-timing-function: steps(1, end);
+            }
+            93% {
+                clip-path: inset(40% 0 45%);
+                opacity: 0.32;
+                transform: translateX(2px);
+                animation-timing-function: steps(1, end);
+            }
+        }
+
+        @keyframes matrixFrameGlitch {
+            0%, 90%, 94%, 100% {
+                border-color: var(--matrix-border);
+                outline-color: transparent;
+                transform: translateX(0);
+                filter: none;
+                animation-timing-function: steps(1, end);
+            }
+            91% {
+                border-color: #22c55e;
+                outline-color: rgba(34, 197, 94, 0.55);
+                transform: translateX(3px) skewX(-0.35deg);
+                filter: contrast(1.2) drop-shadow(2px 0 rgba(34, 197, 94, 0.65));
+                animation-timing-function: steps(1, end);
+            }
+            92% {
+                border-color: #86efac;
+                outline-color: rgba(134, 239, 172, 0.3);
+                transform: translateX(-3px) skewX(0.35deg);
+                filter: contrast(1.3) drop-shadow(-2px 0 rgba(34, 197, 94, 0.75)) drop-shadow(2px 0 rgba(59, 130, 246, 0.4));
+                animation-timing-function: steps(1, end);
+            }
+            93% {
+                border-color: #22c55e;
+                outline-color: rgba(34, 197, 94, 0.2);
+                transform: translateX(2px);
+                filter: contrast(1.15) drop-shadow(1px 0 rgba(34, 197, 94, 0.5));
+                animation-timing-function: steps(1, end);
+            }
+        }
+
+        @keyframes matrixScan {
+            0% { opacity: 0; transform: translateY(-110%); }
+            8%, 88% { opacity: 0.8; }
+            100% { opacity: 0; transform: translateY(660%); }
+        }
+
+        .hero-bounce-track {
+            position: absolute;
+            z-index: 0;
+            right: max(1rem, calc((100% - 72rem) / 2));
+            bottom: 1.25rem;
+            left: max(1rem, calc((100% - 72rem) / 2));
+            height: 3rem;
+            pointer-events: none;
+        }
+
+        .hero-bounce-runner {
+            position: absolute;
+            inset: 0;
+            animation: heroBallTravel 7s cubic-bezier(0.45, 0, 0.55, 1) infinite alternate;
+        }
+
+        .hero-bounce-ball {
+            position: absolute;
+            bottom: 0.35rem;
+            left: 0;
+            width: 1.15rem;
+            height: 1.15rem;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 25%, #f4f4f5 0%, #a1a1aa 42%, #52525b 100%);
+            box-shadow: 0 2px 12px rgba(63, 63, 70, 0.2);
+            animation: heroBallBounce 0.72s cubic-bezier(0.5, 0, 0.6, 1) infinite alternate;
+        }
+
+        .dark .hero-bounce-ball {
+            background: radial-gradient(circle at 30% 25%, #fafafa 0%, #a1a1aa 42%, #52525b 100%);
+            box-shadow: 0 2px 14px rgba(212, 212, 216, 0.2);
+        }
+
+        .hero-bounce-shadow {
+            position: absolute;
+            bottom: 0.1rem;
+            left: -0.15rem;
+            width: 1.45rem;
+            height: 0.35rem;
+            border-radius: 50%;
+            background: rgba(63, 63, 70, 0.18);
+            filter: blur(2px);
+            animation: heroBallShadow 0.72s ease-in-out infinite alternate;
+        }
+
+        .typewriter {
+            display: grid;
+            width: 100%;
+        }
+
+        .typewriter--inline {
+            display: inline-grid;
+            width: auto;
+            vertical-align: middle;
+        }
+
+        .typewriter__sizer,
+        .typewriter__output {
+            grid-area: 1 / 1;
+        }
+
+        .typewriter__sizer {
+            visibility: hidden;
+        }
+
+        .typewriter__sizer::after,
+        .typewriter__output::after {
+            display: inline-block;
+            width: 2px;
+            height: 0.82em;
+            margin-left: 0.15em;
+            background: currentColor;
+            content: "";
+            vertical-align: -0.08em;
+        }
+
+        .typewriter__output::after {
+            animation: typewriterCaret 0.8s steps(1, end) infinite;
+        }
+
+        @keyframes typewriterCaret {
             0%, 45% { opacity: 1; }
             46%, 100% { opacity: 0; }
         }
 
+        @keyframes heroBallTravel {
+            to { transform: translateX(calc(100% - 1.15rem)); }
+        }
+
+        @keyframes heroBallBounce {
+            from { transform: translate3d(0, 0, 0) scale(1, 0.92); }
+            to { transform: translate3d(0, -1.45rem, 0) scale(0.94, 1.06); }
+        }
+
+        @keyframes heroBallShadow {
+            from { opacity: 0.65; transform: scaleX(1); }
+            to { opacity: 0.22; transform: scaleX(0.6); }
+        }
+
+        header nav a {
+            position: relative;
+        }
+
+        header nav a::after {
+            position: absolute;
+            right: 0;
+            bottom: -0.5rem;
+            left: 0;
+            height: 1px;
+            background: currentColor;
+            content: "";
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.25s ease;
+        }
+
+        header nav a:hover::after,
+        header nav a:focus-visible::after {
+            transform: scaleX(1);
+        }
+
+        .js-reveal {
+            opacity: 0;
+            filter: blur(3px);
+            transform: translate3d(0, 18px, 0) scale(0.985);
+            transition: opacity 0.55s ease, filter 0.65s ease, transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        .js-reveal.is-visible {
+            opacity: 1;
+            filter: blur(0);
+            transform: translate3d(0, 0, 0) scale(1);
+        }
+
+        #projects-grid > article {
+            transition: transform 0.3s cubic-bezier(0.2, 0.7, 0.2, 1), box-shadow 0.3s ease, border-color 0.3s ease;
+        }
+
+        #experience .relative.border-l > .relative > span {
+            transform: scale(0.65);
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+            transition-delay: var(--reveal-delay, 0ms);
+        }
+
+        #experience .relative.border-l > .relative.is-visible > span {
+            transform: scale(1);
+        }
+
+        #contact-form button[type="submit"] {
+            transition: transform 0.2s ease, background-color 0.2s ease, color 0.2s ease;
+        }
+
+        @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+            #projects-grid > article:hover,
+            #projects-grid > article:focus-within {
+                transform: translateY(-4px);
+                box-shadow: 0 14px 28px rgba(24, 24, 27, 0.1);
+            }
+
+            #contact-form button[type="submit"]:hover {
+                transform: translateY(-2px);
+            }
+        }
+
         @media (prefers-reduced-motion: reduce) {
+            .matrix-card {
+                animation: none;
+                outline: none;
+            }
+
+            .matrix-card::before {
+                animation: none;
+            }
+
+            .matrix-card::after {
+                display: none;
+                animation: none;
+            }
+
+            .hero-bounce-track {
+                display: none;
+            }
+
+            .typewriter__output::after {
+                display: none;
+                animation: none;
+            }
+
+            header nav a::after {
+                transition: none;
+            }
+
             .js-reveal {
                 opacity: 1;
+                filter: none;
                 transform: none;
                 transition: none;
             }
 
-            #hero-cursor {
-                animation: none;
+            #experience .relative.border-l > .relative > span,
+            #projects-grid > article,
+            #contact-form button[type="submit"] {
+                transition: none;
+                transform: none;
             }
         }
 

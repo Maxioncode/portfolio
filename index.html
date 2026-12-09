@@ -52,7 +52,11 @@
                             class="animate-ping absolute inline-flex h-full w-full rounded-full bg-zinc-500 dark:bg-zinc-400 opacity-75"></span>
                         <span class="relative inline-flex rounded-full h-2 w-2 bg-zinc-800 dark:bg-zinc-200"></span>
                     </span>
-                    <span>Open to Professional Opportunities</span>
+                    <span class="typewriter typewriter--inline" data-typewriter="Open to Professional Opportunities" data-typewriter-speed="120" data-typewriter-pause="2200">
+                        <span class="typewriter__sizer" aria-hidden="true">Open to Professional Opportunities</span>
+                        <span class="typewriter__output" aria-hidden="true"></span>
+                        <span class="sr-only">Open to Professional Opportunities</span>
+                    </span>
                 </div>
             </div>
 
@@ -91,7 +95,11 @@
             <div
                 class="flex items-center gap-2 px-3 py-1.5 mb-2 rounded-md border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900 text-xs font-mono text-zinc-600 dark:text-zinc-400 w-fit">
                 <span class="h-2 w-2 rounded-full bg-zinc-800 dark:bg-zinc-200"></span>
-                <span>Open to Professional Opportunities</span>
+                <span class="typewriter typewriter--inline" data-typewriter="Open to Professional Opportunities" data-typewriter-speed="120" data-typewriter-pause="2200">
+                    <span class="typewriter__sizer" aria-hidden="true">Open to Professional Opportunities</span>
+                    <span class="typewriter__output" aria-hidden="true"></span>
+                    <span class="sr-only">Open to Professional Opportunities</span>
+                </span>
             </div>
             <a href="#projects"
                 class="mobile-nav-link block px-3 py-2.5 rounded-lg text-sm font-medium text-zinc-700 dark:text-zinc-300 hover:bg-zinc-100 dark:hover:bg-zinc-900">Projects</a>
@@ -108,7 +116,13 @@
     <main>
         <!-- 2. Hero Section: Asymmetrical Split Layout -->
         <section class="relative border-b border-zinc-200 dark:border-zinc-800 bg-grid-pattern overflow-hidden">
-            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
+            <div class="hero-bounce-track" aria-hidden="true">
+                <div class="hero-bounce-runner">
+                    <span class="hero-bounce-shadow"></span>
+                    <span class="hero-bounce-ball"></span>
+                </div>
+            </div>
+            <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-28 lg:py-32">
                 <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
 
                     <!-- Left Column (7 cols): Core Narrative & Actions -->
@@ -133,9 +147,11 @@
                             </div>
                             <h1
                                 class="text-4xl sm:text-5xl lg:text-6xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50 leading-[1.1]">
-                                <span id="hero-typewriter" aria-live="polite"></span><span id="hero-cursor"
-                                    class="ml-1 inline-block h-[0.82em] w-0.75 translate-y-[0.08em] bg-zinc-950 dark:bg-zinc-50"
-                                    aria-hidden="true"></span>
+                                <span id="hero-typewriter" class="typewriter" data-typewriter="Building structured web systems &amp; clean interfaces.">
+                                    <span class="typewriter__sizer" aria-hidden="true">Building structured web systems &amp; clean interfaces.</span>
+                                    <span class="typewriter__output" aria-hidden="true"></span>
+                                    <span class="sr-only">Building structured web systems &amp; clean interfaces.</span>
+                                </span>
                             </h1>
                             <p
                                 class="text-base sm:text-lg text-zinc-600 dark:text-zinc-400 max-w-2xl leading-relaxed font-normal">
@@ -171,7 +187,7 @@
                     <!-- Right Column (5 cols): Architectural System Spec Card -->
                     <div class="lg:col-span-5 animate-fade-in">
                         <div
-                            class="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 shadow-sm overflow-hidden">
+                            class="matrix-card rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-900/90 shadow-sm overflow-hidden">
                             <!-- Card Window Header -->
                             <div
                                 class="px-4 py-3 border-b border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900 flex items-center justify-between">
@@ -464,7 +480,7 @@
                                 <!-- Tertiary -->
                                 <div class="relative pl-8">
                                     <span
-                                        class="absolute -left-1.25 top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-900 dark:bg-zinc-100 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
+                                        class="absolute -left-1.5 top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-900 dark:bg-zinc-100 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
                                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
                                         <h3 class="text-lg font-semibold text-zinc-900 dark:text-zinc-100">City College
                                             of San Fernando, Pampanga</h3>
@@ -482,7 +498,7 @@
                                 <!-- Senior High -->
                                 <div class="relative pl-8">
                                     <span
-                                        class="absolute -left-1.25 top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
+                                        class="absolute -left-1.5 top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
                                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
                                         <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">Emidgio A.
                                             Bondoc Senior High School</h3>
@@ -497,7 +513,7 @@
                                 <!-- Junior High -->
                                 <div class="relative pl-8">
                                     <span
-                                        class="absolute -left-1.25 top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
+                                        class="absolute -left-1.5 top-1.5 w-2.5 h-2.5 rounded-full bg-zinc-400 dark:bg-zinc-600 ring-4 ring-zinc-50 dark:ring-zinc-950"></span>
                                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-1">
                                         <h3 class="text-base font-semibold text-zinc-900 dark:text-zinc-100">San Nicolas
                                             Integrated School</h3>
@@ -602,7 +618,11 @@
                                 / Initiate Contact</span>
                             <h2
                                 class="text-3xl sm:text-4xl font-semibold tracking-tight text-zinc-950 dark:text-zinc-50">
-                                Let’s discuss your next project.
+                                <span id="contact-typewriter" class="typewriter" data-typewriter="Let’s discuss your next project.">
+                                    <span class="typewriter__sizer" aria-hidden="true">Let’s discuss your next project.</span>
+                                    <span class="typewriter__output" aria-hidden="true"></span>
+                                    <span class="sr-only">Let’s discuss your next project.</span>
+                                </span>
                             </h2>
                             <p class="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed pt-1">
                                 Based in San Fernando, Pampanga, Philippines. Contact me about web development, UI/UX
